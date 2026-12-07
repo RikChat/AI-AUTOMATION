@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8ff"><title>RikTech FB Seller AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon"><i class="fa">R</i></div><div><b>RikTech</b><small>FB Seller AI</small></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="products">▣ <span>Produk HP</span></button>
+      <button class="nav" data-page="groups">♧ <span>Grup Facebook</span></button>
+      <button class="nav" data-page="queue">☷ <span>Antrean Posting</span></button>
+      <button class="nav" data-page="history">◷ <span>Riwayat</span></button>
+    </nav>
+    <div class="side-note"><b>Asisten publikasi</b><p>AI menyiapkan konten. Kamu tetap memeriksa dan menerbitkan sendiri di grup.</p></div>
+    <div class="side-foot">RikDevAppStore · v1.0</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">SELLER WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="online"><i></i> Lokal aktif</span><button class="primary" id="quickAdd">＋ Tambah produk</button></div></header>
+    <section id="page-dashboard" class="page active">
+      <div class="welcome"><div><span class="eyebrow light">RIKTECH FB SELLER AI</span><h2>Jualan HP lebih teratur.</h2><p>Siapkan caption, pilih grup, lalu publikasikan setelah kamu menyetujui.</p><button class="white-btn" data-goto="products">Mulai kelola produk →</button></div><div class="hero-art">📱</div></div>
+      <div class="stats">
+        <article class="stat"><span>Total produk</span><b id="statProducts">0</b><small>Produk tersimpan</small></article>
+        <article class="stat"><span>Grup tersimpan</span><b id="statGroups">0</b><small>Tujuan pemasaran</small></article>
+        <article class="stat"><span>Menunggu persetujuan</span><b id="statPending">0</b><small>Perlu diperiksa</small></article>
+        <article class="stat"><span>Sudah diposting</span><b id="statPosted">0</b><small>Dicatat manual</small></article>
+      </div>
+      <div class="section-head"><div><h3>Mulai cepat</h3><p>Alur sederhana untuk membuat postingan.</p></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-goto="products"><span>＋</span><b>Tambah produk</b><small>Masukkan spesifikasi dan foto HP.</small></button>
+        <button class="quick-card" data-goto="groups"><span>♧</span><b>Tambah grup</b><small>Simpan tautan grup jual beli.</small></button>
+        <button class="quick-card" data-goto="queue"><span>✦</span><b>Buat postingan</b><small>Susun antrean dan minta persetujuan.</small></button>
+      </div>
+      <div class="notice"><b>Catatan Facebook</b><p>Aplikasi ini tidak mengirim postingan ke grup secara otomatis. Facebook membatasi publikasi grup melalui API. Gunakan tombol Buka grup, salin caption, lalu terbitkan sendiri sesuai aturan grup.</p></div>
+    </section>
+    <section id="page-products" class="page">
+      <div class="section-head"><div><h3>Inventaris HP</h3><p>Kelola data produk yang akan dipasarkan.</p></div><button class="primary" id="addProduct">＋ Produk baru</button></div>
+      <div id="productList" class="product-grid empty-wrap"></div>
+    </section>
+    <section id="page-groups" class="page">
+      <div class="section-head"><div><h3>Grup Facebook</h3><p>Simpan maksimal 20 grup yang relevan dan mengizinkan promosi.</p></div><button class="primary" id="addGroup">＋ Tambah grup</button></div>
+      <div class="notice"><b>Gunakan grup secara bertanggung jawab</b><p>Pastikan grup menerima iklan jual beli. Ikuti aturan admin, hindari posting berulang yang mengganggu, dan beri jeda antar publikasi.</p></div>
+      <div id="groupList" class="list-card"></div>
+    </section>
+    <section id="page-queue" class="page">
+      <div class="section-head"><div><h3>Antrean posting</h3><p>Pilih produk dan grup, buat caption, lalu setujui sebelum publikasi.</p></div><button class="primary" id="createPost">＋ Buat postingan</button></div>
+      <div id="queueList" class="list-card"></div>
+    </section>
+    <section id="page-history" class="page">
+      <div class="section-head"><div><h3>Riwayat publikasi</h3><p>Catatan posting yang kamu tandai selesai.</p></div></div>
+      <div id="historyList" class="list-card"></div>
+    </section>
+    <footer>© 2026 RikTech FB Seller AI · Dibuat untuk membantu penjualan HP.</footer>
+  </main>
+</div>
+<div class="mobile-nav">
+  <button class="nav active" data-page="dashboard">▦<small>Home</small></button><button class="nav" data-page="products">▣<small>Produk</small></button><button class="nav" data-page="groups">♧<small>Grup</small></button><button class="nav" data-page="queue">☷<small>Posting</small></button><button class="nav" data-page="history">◷<small>Riwayat</small></button>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Form</h3><button class="icon-btn" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
